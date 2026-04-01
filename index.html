@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="غاردنز – صناديق البستنة المميزة للمبتدئين والهواة. نشحن إلى أوروبا وآسيا ونيوزيلندا."/>
+  <title>غاردنز – ازرع شيئاً جميلاً</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ======= HERO ======= */
+    .hero {
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* animated grid lines background */
+    .hero__grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(127,255,107,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(127,255,107,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .hero__grid-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 65% at 50% 60%,
+        rgba(11,15,11,0) 0%, var(--bg) 85%);
+    }
+
+    /* Big rotting botanical illustration SVG */
+    .hero__botanical {
+      position: absolute;
+      left: -120px; top: 50%;
+      transform: translateY(-50%);
+      width: 680px; opacity: .07;
+      pointer-events: none;
+      animation: rotateSlowly 120s linear infinite;
+    }
+
+    /* Neon blob */
+    .hero__blob {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(127,255,107,0.07) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse-neon 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      max-width: var(--max-w); margin: 0 auto; width: 100%;
+      padding: 3rem 2rem 2rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      position: relative; z-index: 1;
+    }
+
+    /* LEFT — text */
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      font-size: .7rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--neon);
+      margin-bottom: 2rem;
+      animation: fadeUp .7s var(--ease) both;
+    }
+    .hero__badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--neon); flex-shrink: 0;
+      box-shadow: 0 0 8px var(--neon-glow);
+      animation: pulse-neon 2s ease-in-out infinite;
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 6vw, 5.6rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--cream);
+      animation: fadeUp .7s var(--ease) .1s both;
+    }
+    .hero__title em {
+      display: block; font-style: italic;
+      color: var(--neon);
+      text-shadow: 0 0 40px var(--neon-glow);
+    }
+    .hero__title .hero__title-sub {
+      font-size: 60%; font-weight: 300;
+      color: var(--text-mid); display: block;
+      margin-top: .3rem; font-style: normal;
+      letter-spacing: .06em; text-transform: uppercase;
+      font-family: var(--font-arabic);
+    }
+
+    .hero__desc {
+      margin-top: 1.8rem; font-size: 1rem;
+      color: var(--text-mid); line-height: 1.9; max-width: 440px;
+      animation: fadeUp .7s var(--ease) .2s both;
+    }
+    .hero__actions {
+      margin-top: 2.4rem; display: flex; gap: .9rem; flex-wrap: wrap;
+      animation: fadeUp .7s var(--ease) .3s both;
+    }
+    .hero__nums {
+      margin-top: 3.5rem; display: flex; gap: 2.5rem;
+      border-top: 1px solid var(--border-dim);
+      padding-top: 2rem;
+      animation: fadeUp .7s var(--ease) .4s both;
+    }
+    .hero__num strong {
+      display: block;
+      font-family: var(--font-display); font-weight: 300;
+      font-size: 2.8rem; color: var(--cream); line-height: 1;
+    }
+    .hero__num strong span { color: var(--neon); font-style: italic; }
+    .hero__num small { font-size: .72rem; color: var(--text-dim); letter-spacing: .06em; text-transform: uppercase; }
+
+    /* RIGHT — stacked cards editorial */
+    .hero__right {
+      position: relative; height: 560px;
+      animation: fadeIn .9s var(--ease) .2s both;
+    }
+    .hero-card {
+      position: absolute;
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-deep);
+      transition: transform .5s var(--ease);
+    }
+    .hero-card:hover { z-index: 10; }
+
+    .hero-card--main {
+      width: 300px; height: 380px;
+      top: 20px; right: 40px;
+      background: linear-gradient(160deg, #0d1f0e, #1a3d1c);
+      animation: floatY 8s ease-in-out infinite;
+    }
+    .hero-card--sec {
+      width: 240px; height: 300px;
+      bottom: 20px; left: 20px;
+      background: linear-gradient(160deg, #1c1108, #3d2810);
+      animation: floatY 9.5s ease-in-out infinite .7s;
+    }
+    .hero-card--accent {
+      width: 140px; height: 140px;
+      top: 40px; left: 60px;
+      background: var(--bg-3);
+      border-color: var(--border);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .4rem; text-align: center; padding: 1rem;
+      animation: floatY 7s ease-in-out infinite 1.2s;
+    }
+    .hero-card__body {
+      height: 100%; padding: 1.4rem;
+      background: linear-gradient(to top, rgba(0,0,0,.7) 0%, rgba(0,0,0,.1) 50%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .hero-card__emoji {
+      position: absolute; top: 1.4rem; right: 1.4rem;
+      font-size: 3.5rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,.5));
+    }
+    .hero-card__tag {
+      font-size: .65rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--neon); margin-bottom: .35rem;
+    }
+    .hero-card__name {
+      font-family: var(--font-display); font-size: 1.5rem;
+      font-weight: 300; color: var(--cream);
+    }
+    .hero-card__accent-num {
+      font-family: var(--font-display); font-size: 2rem;
+      font-weight: 300; color: var(--neon);
+      text-shadow: 0 0 20px var(--neon-glow);
+    }
+    .hero-card__accent-label {
+      font-size: .68rem; color: var(--text-mid);
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+
+    /* neon corner brackets on hero card main */
+    .hero-card--main::before,
+    .hero-card--main::after {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      border-color: var(--neon); border-style: solid;
+      opacity: .6;
+    }
+    .hero-card--main::before {
+      top: 10px; right: 10px;
+      border-width: 1.5px 1.5px 0 0;
+    }
+    .hero-card--main::after {
+      bottom: 10px; left: 10px;
+      border-width: 0 0 1.5px 1.5px;
+    }
+
+    /* Ticker bar */
+    .ticker {
+      background: var(--neon); overflow: hidden;
+      height: 42px; display: flex; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .ticker__track {
+      display: flex; gap: 0;
+      animation: tickerMove 28s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes tickerMove {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .ticker__item {
+      display: inline-flex; align-items: center; gap: 1.5rem;
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--bg);
+      padding: 0 2rem;
+    }
+    .ticker__dot { color: rgba(11,15,11,0.4); font-size: .8rem; }
+
+    /* ======= MANIFESTO ======= */
+    .manifesto { background: var(--bg); padding: 7rem 2rem; }
+    .manifesto__inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: grid; grid-template-columns: 280px 1fr; gap: 6rem;
+      align-items: start;
+    }
+    .manifesto__sidebar { position: sticky; top: 120px; }
+    .manifesto__sidebar-num {
+      font-family: var(--font-display); font-size: 7rem;
+      font-weight: 300; line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(127,255,107,0.2);
+    }
+    .manifesto__sidebar-label {
+      font-size: .7rem; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: .14em;
+      margin-top: .5rem;
+    }
+    .manifesto__content {
+      display: flex; flex-direction: column; gap: 4rem;
+    }
+    .manifesto__quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 300; line-height: 1.3;
+      color: var(--cream); border-right: 2px solid var(--neon);
+      padding-right: 2rem;
+    }
+    .manifesto__quote em { color: var(--neon); font-style: italic; }
+    .manifesto__text p {
+      font-size: .97rem; color: var(--text-mid);
+      line-height: 1.95; margin-bottom: 1.2rem;
+    }
+    .manifesto__pillars {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+    .pillar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius-sm);
+      padding: 1.4rem;
+      transition: border-color .25s;
+    }
+    .pillar:hover { border-color: var(--border); }
+    .pillar__icon { font-size: 1.5rem; margin-bottom: .6rem; }
+    .pillar__title { font-size: .85rem; font-weight: 700; color: var(--cream); margin-bottom: .3rem; }
+    .pillar__desc  { font-size: .82rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* ======= BOXES ======= */
+    .boxes-sec { background: var(--bg-2); padding: 6rem 2rem; border-top: 1px solid var(--border-dim); }
+    .boxes-sec__head {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 4rem; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .boxes-sec__grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .box-tile {
+      background: var(--bg-card);
+      padding: 0;
+      position: relative; overflow: hidden;
+      transition: background .3s;
+      display: flex; flex-direction: column;
+      cursor: default;
+    }
+    .box-tile:hover { background: var(--bg-3); }
+    .box-tile:not(:last-child) { border-left: 1px solid var(--border-dim); }
+
+    .box-tile__top {
+      height: 240px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .box-tile__top--g {
+      background: linear-gradient(160deg, #091509, #0e2410, #153816);
+    }
+    .box-tile__top--r {
+      background: linear-gradient(160deg, #160a04, #2a120a, #3d1e10);
+    }
+    .box-tile__top--o {
+      background: linear-gradient(160deg, #141004, #28200a, #3d3010);
+    }
+    .box-tile__emoji {
+      font-size: 6rem;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,.6));
+      animation: floatY 8s ease-in-out infinite;
+    }
+    .box-tile:nth-child(2) .box-tile__emoji { animation-delay: .8s; }
+    .box-tile:nth-child(3) .box-tile__emoji { animation-delay: 1.5s; }
+
+    .box-tile__freq {
+      position: absolute; top: 1rem; right: 1rem;
+      font-size: .65rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--neon);
+      border: 1px solid rgba(127,255,107,0.3);
+      padding: .3rem .7rem; border-radius: 4px;
+      background: rgba(127,255,107,0.05);
+    }
+
+    .box-tile__body { padding: 2rem; flex: 1; }
+    .box-tile__num {
+      font-family: var(--font-display); font-size: 4rem;
+      font-weight: 300; color: transparent;
+      -webkit-text-stroke: 1px var(--border);
+      line-height: 1; margin-bottom: .5rem;
+    }
+    .box-tile:hover .box-tile__num { -webkit-text-stroke-color: rgba(127,255,107,0.2); }
+    .box-tile__name {
+      font-family: var(--font-display); font-size: 1.6rem;
+      font-weight: 300; color: var(--cream); margin-bottom: .6rem;
+    }
+    .box-tile__desc { font-size: .87rem; color: var(--text-mid); line-height: 1.75; }
+    .box-tile__feats {
+      margin-top: 1.4rem; display: flex;
+      flex-direction: column; gap: .5rem;
+    }
+    .box-tile__feat {
+      display: flex; align-items: center; gap: .7rem;
+      font-size: .82rem; color: var(--text-mid);
+    }
+    .box-tile__feat::before {
+      content: ''; width: 5px; height: 5px;
+      border-radius: 50%; background: var(--neon);
+      flex-shrink: 0; box-shadow: 0 0 6px var(--neon-glow);
+    }
+
+    .box-tile__footer {
+      padding: 1.5rem 2rem; border-top: 1px solid var(--border-dim);
+    }
+    .box-tile__link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .78rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--neon);
+      transition: gap .25s;
+    }
+    .box-tile__link:hover { gap: .9rem; }
+
+    /* Custom box row */
+    .custom-strip {
+      margin-top: 1.5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-top: none; border-radius: 0 0 var(--radius) var(--radius);
+      padding: 2rem 2.5rem;
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .custom-strip__text strong {
+      display: block; font-family: var(--font-display);
+      font-size: 1.3rem; color: var(--cream); margin-bottom: .3rem;
+    }
+    .custom-strip__text p { font-size: .85rem; color: var(--text-mid); }
+
+    /* ======= ACTIVITIES PREVIEW ======= */
+    .acts-prev { background: var(--bg); padding: 6rem 2rem; border-top: 1px solid var(--border-dim); }
+    .acts-prev__grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border-dim);
+      border: 1px solid var(--border-dim);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .act-cell {
+      background: var(--bg-card);
+      padding: 2rem; display: flex; flex-direction: column;
+      gap: .6rem; transition: background .25s;
+    }
+    .act-cell:hover { background: var(--bg-3); }
+    .act-cell__icon { font-size: 1.8rem; }
+    .act-cell__name { font-size: .9rem; font-weight: 700; color: var(--cream); }
+    .act-cell__desc { font-size: .8rem; color: var(--text-mid); line-height: 1.65; }
+    .act-cell__tag {
+      margin-top: auto; align-self: flex-start;
+      font-size: .65rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; padding: .25rem .7rem;
+      border-radius: 3px;
+    }
+    .tag-free    { background: var(--neon-dim); color: var(--neon); border: 1px solid rgba(127,255,107,0.2); }
+    .tag-members { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(200,168,75,0.2); }
+    .tag-new     { background: rgba(194,106,58,0.1); color: var(--rust); border: 1px solid rgba(194,106,58,0.2); }
+
+    /* ======= CTA ======= */
+    .cta-section {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border-dim);
+      padding: 7rem 2rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section__glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(127,255,107,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-section__inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+    .cta-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 300; color: var(--cream); line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .cta-section h2 em { color: var(--neon); font-style: italic; text-shadow: 0 0 30px var(--neon-glow); }
+    .cta-section p { color: var(--text-mid); font-size: 1rem; margin-bottom: 2.5rem; }
+    .cta-section__btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero__inner { grid-template-columns: 1fr; }
+      .hero__right { display: none; }
+      .manifesto__inner { grid-template-columns: 1fr; }
+      .manifesto__sidebar { position: static; }
+      .boxes-sec__grid { grid-template-columns: 1fr; }
+      .box-tile:not(:last-child) { border-left: none; border-bottom: 1px solid var(--border-dim); }
+      .acts-prev__grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .acts-prev__grid { grid-template-columns: 1fr; }
+      .manifesto__pillars { grid-template-columns: 1fr; }
+      .hero__nums { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cur-dot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cur-ring" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">انتقل إلى المحتوى الرئيسي</a>
+
+<!-- NAVBAR -->
+<nav class="nav" id="navbar" role="navigation" aria-label="التنقل الرئيسي">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo" aria-label="غاردنز">
+      غاردنز<span class="nav__logo-mark">.</span>
+    </a>
+    <ul class="nav__links" role="list">
+      <li><a href="index.html" class="active">الرئيسية</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="boxes.html">الصناديق</a></li>
+      <li><a href="activities.html">الأنشطة</a></li>
+      <li><a href="contact.html">تواصل</a></li>
+    </ul>
+    <a href="contact.html" class="nav__cta">ابدأ الآن</a>
+    <button class="nav__burger" aria-label="القائمة" aria-expanded="false" aria-controls="mob-nav" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div id="mob-nav" class="nav__mobile">
+  <a href="index.html" class="active" onclick="closeMobile()">الرئيسية</a>
+  <a href="about.html" onclick="closeMobile()">من نحن</a>
+  <a href="boxes.html" onclick="closeMobile()">الصناديق</a>
+  <a href="activities.html" onclick="closeMobile()">الأنشطة</a>
+  <a href="contact.html" onclick="closeMobile()">تواصل</a>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero__grid-bg" aria-hidden="true"></div>
+    <div class="hero__blob" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <div>
+        <div class="hero__badge">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          يشحن إلى أوروبا — آسيا — نيوزيلندا
+        </div>
+        <h1 class="hero__title" id="hero-h">
+          ازرع
+          <em>شيئاً جميلاً</em>
+          <span class="hero__title-sub">صناديق بستنة مختارة لكل بيت</span>
+        </h1>
+        <p class="hero__desc">
+          صناديق اشتراك مصنوعة بعناية للمبتدئين والهواة — من الخضروات الغريبة إلى الزهور البرية، كل ما تحتاجه يصلك حتى بابك.
+        </p>
+        <div class="hero__actions">
+          <a href="boxes.html" class="btn btn-neon">استكشف الصناديق</a>
+          <a href="about.html" class="btn btn-outline-cream">قصتنا</a>
+        </div>
+        <div class="hero__nums" aria-label="أرقام الشركة">
+          <div class="hero__num">
+            <strong>٣<span>+</span></strong>
+            <small>مجموعات</small>
+          </div>
+          <div class="hero__num">
+            <strong>١٠<span>ك</span></strong>
+            <small>بستاني سعيد</small>
+          </div>
+          <div class="hero__num">
+            <strong>٣</strong>
+            <small>مناطق توصيل</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__right" aria-hidden="true">
+        <div class="hero-card hero-card--main">
+          <div class="hero-card__emoji">🥦</div>
+          <div class="hero-card__body">
+            <div class="hero-card__tag">أسبوعي</div>
+            <div class="hero-card__name">أودبوكس</div>
+          </div>
+        </div>
+        <div class="hero-card hero-card--sec">
+          <div class="hero-card__emoji">🌸</div>
+          <div class="hero-card__body">
+            <div class="hero-card__tag">شهري</div>
+            <div class="hero-card__name">كوتيج</div>
+          </div>
+        </div>
+        <div class="hero-card hero-card--accent">
+          <div class="hero-card__accent-num">١٠٠٪</div>
+          <div class="hero-card__accent-label">صديق للبيئة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span class="ticker__item">أودبوكس <span class="ticker__dot">●</span></span>
+        <span class="ticker__item">فلاريش <span class="ticker__dot">●</span></span>
+        <span class="ticker__item">كوتيج <span class="ticker__dot">●</span></span>
+        <span class="ticker__item">شحن أسبوعي <span class="ticker__dot">●</span></span>
+        <span class="ticker__item">١٠٠٪ طبيعي <span class="ticker__dot">●</span></span>
+        <span class="ticker__item">أوروبا · آسيا · نيوزيلندا <span class="ticker__dot">●</span></span>
+        <!-- duplicate for seamless loop -->
+        <span class="ticker__item">أودبوكس <span class="ticker__dot">●</span></span>
+        <span class="ticker__item">فلاريش <span class="ticker__dot">●</span></span>
+        <span class="ticker__item">كوتيج <span class="ticker__dot">●</span></span>
+        <span class="ticker__item">شحن أسبوعي <span class="ticker__dot">●</span></span>
+        <span class="ticker__item">١٠٠٪ طبيعي <span class="ticker__dot">●</span></span>
+        <span class="ticker__item">أوروبا · آسيا · نيوزيلندا <span class="ticker__dot">●</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto" aria-labelledby="man-h">
+    <div class="manifesto__inner">
+      <div class="manifesto__sidebar reveal-right">
+        <div class="manifesto__sidebar-num">٠١</div>
+        <div class="manifesto__sidebar-label">من نحن</div>
+      </div>
+      <div class="manifesto__content">
+        <div class="reveal">
+          <div class="eyebrow">قصتنا</div>
+          <blockquote class="manifesto__quote" id="man-h">
+            نحن لا نبيع صناديق —<br/>
+            نبيع <em>بداية</em> علاقة<br/>
+            مع الطبيعة.
+          </blockquote>
+        </div>
+        <div class="manifesto__text reveal">
+          <p>بدأت غاردنز من شغف حقيقي بالتربة والبذور والصبر. رأينا كثيرين يريدون البدء في البستنة لكنهم لا يعرفون من أين — فقررنا أن نجعل الأمر سهلاً وجميلاً في آنٍ واحد.</p>
+          <p>اليوم نخدم آلاف البستانيين عبر أوروبا وآسيا ونيوزيلندا، نوصل لهم كل ما يحتاجونه مع مجتمع نابض يدعمهم في كل خطوة.</p>
+        </div>
+        <div class="manifesto__pillars reveal">
+          <div class="pillar">
+            <div class="pillar__icon">🌿</div>
+            <div class="pillar__title">استدامة حقيقية</div>
+            <div class="pillar__desc">منتجات طبيعية وتغليف صديق للبيئة في كل صندوق.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar__icon">💚</div>
+            <div class="pillar__title">أخلاق راسخة</div>
+            <div class="pillar__desc">لا اختبار على الحيوانات، وخضروات مُنقذة من الهدر.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar__icon">🤝</div>
+            <div class="pillar__title">مجتمع حقيقي</div>
+            <div class="pillar__desc">أنشطة ومسابقات ومحادثات تربطك بمزارعين آخرين.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar__icon">⭐</div>
+            <div class="pillar__title">جودة مختارة</div>
+            <div class="pillar__desc">كل منتج مختار بعناية من قِبل خبراء البستنة لدينا.</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <a href="about.html" class="btn btn-outline-neon">اعرف أكثر عنا ←</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOXES -->
+  <section class="boxes-sec" aria-labelledby="boxes-h">
+    <div class="section__inner">
+      <div class="boxes-sec__head reveal">
+        <div>
+          <div class="eyebrow">مجموعاتنا</div>
+          <h2 class="section-title" id="boxes-h">ثلاثة صناديق،<br/><em>عوالم لا حدود لها</em></h2>
+        </div>
+        <a href="boxes.html" class="btn btn-outline-cream">عرض الكل</a>
+      </div>
+
+      <div class="boxes-sec__grid reveal">
+        <!-- ODDBOX -->
+        <article class="box-tile" aria-labelledby="b1-h">
+          <div class="box-tile__top box-tile__top--g">
+            <span class="box-tile__emoji" aria-hidden="true">🥦</span>
+            <span class="box-tile__freq">أسبوعي</span>
+          </div>
+          <div class="box-tile__body">
+            <div class="box-tile__num" aria-hidden="true">٠١</div>
+            <h3 class="box-tile__name" id="b1-h">أودبوكس</h3>
+            <p class="box-tile__desc">خضروات غير اعتيادية رفضتها محلات السوبرماركت — شكلها مختلف وطعمها رائع.</p>
+            <ul class="box-tile__feats">
+              <li class="box-tile__feat">خضروات مُنقذة من الهدر أسبوعياً</li>
+              <li class="box-tile__feat">بذور خضروات متنوعة</li>
+              <li class="box-tile__feat">مدونة إرشادية مرفقة</li>
+            </ul>
+          </div>
+          <div class="box-tile__footer">
+            <a href="boxes.html#oddbox" class="box-tile__link">اكتشف الصندوق →</a>
+          </div>
+        </article>
+
+        <!-- FLOURISH -->
+        <article class="box-tile" aria-labelledby="b2-h">
+          <div class="box-tile__top box-tile__top--r">
+            <span class="box-tile__emoji" aria-hidden="true">🌿</span>
+            <span class="box-tile__freq">ربع سنوي</span>
+          </div>
+          <div class="box-tile__body">
+            <div class="box-tile__num" aria-hidden="true">٠٢</div>
+            <h3 class="box-tile__name" id="b2-h">فلاريش</h3>
+            <p class="box-tile__desc">ازرع منتجاتك من الصفر مع البذور والصواني وعلبة الري وصابون طبيعي.</p>
+            <ul class="box-tile__feats">
+              <li class="box-tile__feat">بذور مع صواني البذور</li>
+              <li class="box-tile__feat">علبة ري مميزة</li>
+              <li class="box-tile__feat">صابون يدوي لم يُختبر على الحيوانات</li>
+            </ul>
+          </div>
+          <div class="box-tile__footer">
+            <a href="boxes.html#flourish" class="box-tile__link">اكتشف الصندوق →</a>
+          </div>
+        </article>
+
+        <!-- COTTAGE -->
+        <article class="box-tile" aria-labelledby="b3-h">
+          <div class="box-tile__top box-tile__top--o">
+            <span class="box-tile__emoji" aria-hidden="true">🌸</span>
+            <span class="box-tile__freq">شهري</span>
+          </div>
+          <div class="box-tile__body">
+            <div class="box-tile__num" aria-hidden="true">٠٣</div>
+            <h3 class="box-tile__name" id="b3-h">كوتيج</h3>
+            <p class="box-tile__desc">حوّل حديقتك إلى مرج من الزهور البرية مع بذور وبطاقات معلومات وخيوط.</p>
+            <ul class="box-tile__feats">
+              <li class="box-tile__feat">بذور الزهور البرية</li>
+              <li class="box-tile__feat">بطاقات الحقائق والمعلومات</li>
+              <li class="box-tile__feat">علامات البذور والخيوط</li>
+            </ul>
+          </div>
+          <div class="box-tile__footer">
+            <a href="boxes.html#cottage" class="box-tile__link">اكتشف الصندوق →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Custom strip -->
+      <div class="custom-strip reveal">
+        <div class="custom-strip__text">
+          <strong>🎁 صناديق مخصصة للشركات والهدايا</strong>
+          <p>تواصل معنا لترتيب صندوقك المثالي — بكمياتك وتصميمك.</p>
+        </div>
+        <a href="contact.html" class="btn btn-gold">استفسر الآن</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES PREVIEW -->
+  <section class="acts-prev" aria-labelledby="acts-h">
+    <div class="section__inner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;">
+        <div class="reveal">
+          <div class="eyebrow">مجتمعنا</div>
+          <h2 class="section-title" id="acts-h">أكثر من مجرد<br/><em>صناديق</em></h2>
+        </div>
+        <a href="activities.html" class="btn btn-outline-neon reveal">عرض الكل</a>
+      </div>
+      <div class="acts-prev__grid reveal">
+        <div class="act-cell"><div class="act-cell__icon">🏡</div><div class="act-cell__name">حدائق مفتوحة</div><div class="act-cell__desc">تصفح حدائق مختارة حول العالم.</div><span class="act-cell__tag tag-free">مجاني</span></div>
+        <div class="act-cell"><div class="act-cell__icon">📋</div><div class="act-cell__name">قائمة تحقق شهرية</div><div class="act-cell__desc">مهام موسمية مخصصة لك.</div><span class="act-cell__tag tag-members">للمشتركين</span></div>
+        <div class="act-cell"><div class="act-cell__icon">🏠</div><div class="act-cell__name">نصائح البيوت البلاستيكية</div><div class="act-cell__desc">استفد القصوى من البيوت المحمية.</div><span class="act-cell__tag tag-free">مجاني</span></div>
+        <div class="act-cell"><div class="act-cell__icon">📸</div><div class="act-cell__name">مسابقات التصوير</div><div class="act-cell__desc">شارك صورك وفز بجوائز موسمية.</div><span class="act-cell__tag tag-new">جديد</span></div>
+        <div class="act-cell"><div class="act-cell__icon">📔</div><div class="act-cell__name">دفتر النبات</div><div class="act-cell__desc">سجّل تقدمك في رحلتك الزراعية.</div><span class="act-cell__tag tag-members">للمشتركين</span></div>
+        <div class="act-cell"><div class="act-cell__icon">💬</div><div class="act-cell__name">محادثة استشارية</div><div class="act-cell__desc">تحدث مع خبرائنا مباشرةً أونلاين.</div><span class="act-cell__tag tag-members">للمشتركين</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" aria-labelledby="cta-h">
+    <div class="cta-section__glow" aria-hidden="true"></div>
+    <div class="cta-section__inner reveal">
+      <h2 id="cta-h">جاهز تبدأ<br/>رحلتك مع <em>البستنة</em>؟</h2>
+      <p>اشترك اليوم وتلقَّ صندوقك الأول مليئاً بكل ما تحتاجه للبدء.</p>
+      <div class="cta-section__btns">
+        <a href="boxes.html" class="btn btn-neon">اختر صندوقك</a>
+        <a href="contact.html" class="btn btn-outline-cream">تواصل معنا</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__logo">غاردنز<span>.</span></div>
+        <p class="footer__about">نجلب فرحة البستنة لمنازل حول العالم — صندوق بصندوق، موسم بموسم.</p>
+      </div>
+      <div class="footer__col"><h5>الصناديق</h5><ul><li><a href="boxes.html#oddbox">أودبوكس</a></li><li><a href="boxes.html#flourish">فلاريش</a></li><li><a href="boxes.html#cottage">كوتيج</a></li><li><a href="contact.html">مخصصة</a></li></ul></div>
+      <div class="footer__col"><h5>الأنشطة</h5><ul><li><a href="activities.html">حدائق مفتوحة</a></li><li><a href="activities.html">مسابقات تصوير</a></li><li><a href="activities.html">دفتر النبات</a></li><li><a href="activities.html">استشارات</a></li></ul></div>
+      <div class="footer__col"><h5>الشركة</h5><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="#">الخصوصية</a></li><li><a href="#">الشروط</a></li></ul></div>
+    </div>
+    <div class="footer__bottom">
+      <span class="footer__copy">© ٢٠٢٥ غاردنز — جميع الحقوق محفوظة</span>
+      <nav class="footer__social" aria-label="وسائل التواصل">
+        <a href="#" aria-label="إنستغرام">📷</a>
+        <a href="#" aria-label="فيسبوك">👥</a>
+        <a href="#" aria-label="تويتر">🐦</a>
+        <a href="#" aria-label="بينتريست">📌</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30), { passive: true });
+
+  // Mobile menu
+  function toggleMenu(btn) {
+    const m = document.getElementById('mob-nav');
+    const open = m.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+  function closeMobile() {
+    document.getElementById('mob-nav').classList.remove('open');
+    document.querySelector('.nav__burger').setAttribute('aria-expanded', 'false');
+  }
+  document.addEventListener('click', e => {
+    const m = document.getElementById('mob-nav'), b = document.querySelector('.nav__burger');
+    if (m.classList.contains('open') && !m.contains(e.target) && !b.contains(e.target)) closeMobile();
+  });
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => io.observe(el));
+
+  // Custom cursor (desktop only)
+  if (window.matchMedia('(pointer:fine)').matches) {
+    const dot = document.getElementById('cur-dot');
+    const ring = document.getElementById('cur-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animCursor() {
+      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animCursor);
+    }
+    animCursor();
+    document.querySelectorAll('a,button').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.style.cssText += 'width:56px;height:56px;border-color:rgba(127,255,107,0.7)');
+      el.addEventListener('mouseleave', () => ring.style.cssText += 'width:36px;height:36px;border-color:rgba(127,255,107,0.4)');
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="صناديق غاردنز – أودبوكس وفلاريش وكوتيج. اشترك في الصندوق الذي يناسبك."/>
+  <title>غاردنز – الصناديق</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Box detail layout */
+    .box-detail { padding:6rem 2rem; border-top:1px solid var(--border-dim); }
+    .box-detail:nth-child(odd) { background:var(--bg); }
+    .box-detail:nth-child(even){ background:var(--bg-2); }
+
+    .box-detail__inner {
+      max-width:var(--max-w); margin:0 auto;
+      display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center;
+    }
+    .box-detail__inner.flip { direction:ltr; }
+    .box-detail__inner.flip > * { direction:rtl; }
+
+    /* Big visual */
+    .box-visual-dark {
+      border-radius:var(--radius-lg); overflow:hidden;
+      min-height:440px; display:flex; flex-direction:column; justify-content:flex-end;
+      position:relative; box-shadow:var(--shadow-deep);
+      border:1px solid var(--border-dim);
+    }
+    .bvd--g { background:linear-gradient(160deg, #060d06, #0d2010, #153818); }
+    .bvd--r { background:linear-gradient(160deg, #0d0603, #1c0e08, #2e160c); }
+    .bvd--o { background:linear-gradient(160deg, #0d0a03, #1c1508, #30250e); }
+
+    .box-visual-dark__emoji {
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-60%);
+      font-size:8rem; filter:drop-shadow(0 8px 30px rgba(0,0,0,.6));
+      animation:floatY 8s ease-in-out infinite;
+    }
+    .box-visual-dark__bottom {
+      padding:2rem 2.2rem;
+      background:linear-gradient(to top, rgba(0,0,0,.75), transparent);
+    }
+    .box-visual-dark__freq {
+      font-size:.68rem; font-weight:700; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--neon); margin-bottom:.4rem;
+    }
+    .box-visual-dark__name {
+      font-family:var(--font-display); font-size:2.2rem;
+      font-weight:300; color:var(--cream);
+    }
+    /* Bracket corners */
+    .box-visual-dark::before, .box-visual-dark::after {
+      content:''; position:absolute; width:24px; height:24px;
+      border-color:var(--neon); border-style:solid; opacity:.5;
+    }
+    .box-visual-dark::before { top:12px; right:12px; border-width:1.5px 1.5px 0 0; }
+    .box-visual-dark::after  { bottom:12px; left:12px; border-width:0 0 1.5px 1.5px; }
+
+    /* Box content */
+    .box-content__name {
+      font-family:var(--font-display); font-size:2.8rem;
+      font-weight:300; color:var(--cream); margin-bottom:.6rem;
+    }
+    .box-content__desc { font-size:.97rem; color:var(--text-mid); line-height:1.9; margin-bottom:2rem; }
+
+    .box-includes-dark {
+      background:var(--bg-card); border:1px solid var(--border-dim);
+      border-radius:var(--radius-sm); padding:1.6rem 1.8rem; margin-bottom:2rem;
+    }
+    .box-includes-dark h4 {
+      font-size:.68rem; font-weight:700; letter-spacing:.12em;
+      text-transform:uppercase; color:var(--neon); margin-bottom:1rem;
+    }
+    .box-includes-dark ul { display:flex; flex-direction:column; gap:.6rem; }
+    .box-includes-dark li {
+      display:flex; align-items:center; gap:.8rem;
+      font-size:.9rem; color:var(--text-mid);
+    }
+    .box-includes-dark li::before {
+      content:''; width:5px; height:5px; border-radius:50%;
+      background:var(--neon); flex-shrink:0;
+      box-shadow:0 0 6px var(--neon-glow);
+    }
+    .box-cta { display:flex; gap:.8rem; flex-wrap:wrap; }
+
+    /* Compare */
+    .compare-dark {
+      width:100%; border-collapse:collapse;
+      background:var(--bg-card); border-radius:var(--radius);
+      overflow:hidden; border:1px solid var(--border-dim);
+    }
+    .compare-dark th {
+      background:rgba(127,255,107,.08);
+      color:var(--neon); padding:1rem 1.3rem;
+      text-align:center; font-size:.75rem;
+      font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      border-bottom:1px solid var(--border-dim);
+    }
+    .compare-dark th:first-child { text-align:right; color:var(--text-mid); }
+    .compare-dark td {
+      padding:.9rem 1.3rem; border-bottom:1px solid var(--border-dim);
+      font-size:.88rem; color:var(--text-mid); text-align:center;
+    }
+    .compare-dark td:first-child { color:var(--cream); font-weight:600; text-align:right; }
+    .compare-dark tr:last-child td { border-bottom:none; }
+    .compare-dark tr:hover td { background:rgba(255,255,255,.02); }
+    .check { color:var(--neon); font-size:1rem; }
+    .cross  { color:var(--text-dim); }
+
+    /* Custom section */
+    .custom-sec {
+      background:var(--bg-2); border-top:1px solid var(--border-dim);
+      padding:5.5rem 2rem;
+    }
+    .custom-sec__inner {
+      max-width:var(--max-w); margin:0 auto;
+      display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;
+    }
+    .custom-form-card {
+      background:var(--bg-card); border:1px solid var(--border-dim);
+      border-radius:var(--radius-lg); padding:2.5rem;
+    }
+    .custom-form-card h3 {
+      font-family:var(--font-display); font-size:1.5rem;
+      font-weight:300; color:var(--cream); margin-bottom:1.5rem;
+    }
+    .custom-form { display:flex; flex-direction:column; gap:1rem; }
+
+    @media(max-width:900px){
+      .box-detail__inner,.box-detail__inner.flip{grid-template-columns:1fr;direction:rtl;}
+      .custom-sec__inner{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<nav class="nav" id="navbar" role="navigation" aria-label="التنقل الرئيسي">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">غاردنز<span class="nav__logo-mark">.</span></a>
+    <ul class="nav__links" role="list">
+      <li><a href="index.html">الرئيسية</a></li><li><a href="about.html">من نحن</a></li>
+      <li><a href="boxes.html" class="active">الصناديق</a></li><li><a href="activities.html">الأنشطة</a></li><li><a href="contact.html">تواصل</a></li>
+    </ul>
+    <a href="contact.html" class="nav__cta">ابدأ الآن</a>
+    <button class="nav__burger" aria-label="القائمة" aria-expanded="false" aria-controls="mob-nav" onclick="toggleMenu(this)"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mob-nav" class="nav__mobile">
+  <a href="index.html" onclick="closeMobile()">الرئيسية</a><a href="about.html" onclick="closeMobile()">من نحن</a>
+  <a href="boxes.html" class="active" onclick="closeMobile()">الصناديق</a><a href="activities.html" onclick="closeMobile()">الأنشطة</a><a href="contact.html" onclick="closeMobile()">تواصل</a>
+</div>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="ph-h">
+    <div class="page-hero__bg"></div><div class="page-hero__lines" aria-hidden="true"></div><div class="page-hero__glow" aria-hidden="true"></div>
+    <div class="page-hero__inner">
+      <nav class="breadcrumb"><a href="index.html">الرئيسية</a><span>›</span><span>الصناديق</span></nav>
+      <div class="page-hero__eyebrow">مجموعاتنا</div>
+      <h1 class="page-hero__title" id="ph-h">ثلاثة صناديق<br/><em>عوالم لا حدود لها</em></h1>
+      <p class="page-hero__sub">من الخضروات الغريبة إلى الزهور البرية — اختر الصندوق الذي يناسب روحك.</p>
+    </div>
+  </section>
+
+  <!-- ODDBOX -->
+  <div class="box-detail" id="oddbox">
+    <div class="box-detail__inner reveal">
+      <div class="box-visual-dark bvd--g" role="img" aria-label="صندوق أودبوكس">
+        <div class="box-visual-dark__emoji" aria-hidden="true">🥦</div>
+        <div class="box-visual-dark__bottom">
+          <div class="box-visual-dark__freq">أسبوعي</div>
+          <div class="box-visual-dark__name">أودبوكس</div>
+        </div>
+      </div>
+      <div class="box-content">
+        <div class="eyebrow">الصندوق الأول</div>
+        <h2 class="box-content__name" id="ob-h">أودبوكس</h2>
+        <p class="box-content__desc">صندوق المنتجات الغريبة يحتوي على خضروات غير اعتيادية رفضتها محلات السوبرماركت بسبب شكلها — لكنها رائعة الطعم! نعيد لها الحياة بدلاً من إهدارها، أسبوعياً مع بذور ومدونة دورية.</p>
+        <div class="box-includes-dark">
+          <h4>محتويات الصندوق</h4>
+          <ul>
+            <li>خضروات غير طبيعية مُنقذة أسبوعياً</li>
+            <li>بذور خضروات متنوعة</li>
+            <li>مدونة إرشادية دورية</li>
+            <li>شحن أسبوعي منتظم</li>
+          </ul>
+        </div>
+        <div class="box-cta">
+          <a href="contact.html?box=oddbox" class="btn btn-neon">اشترك الآن</a>
+          <a href="contact.html" class="btn btn-outline-cream">استفسر عن السعر</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOURISH -->
+  <div class="box-detail" id="flourish">
+    <div class="box-detail__inner flip reveal">
+      <div class="box-content">
+        <div class="eyebrow">الصندوق الثاني</div>
+        <h2 class="box-content__name">فلاريش</h2>
+        <p class="box-content__desc">ازرع منتجاتك بنفسك من الصفر. يصلك أربع مرات في السنة محمّلاً بكل ما تحتاجه — من البذور حتى علبة الري وصابون طبيعي يدوي الصنع لم يُجرَ اختباره على الحيوانات.</p>
+        <div class="box-includes-dark">
+          <h4>محتويات الصندوق</h4>
+          <ul>
+            <li>بذور خضروات مع صواني البذور</li>
+            <li>علبة ري عملية</li>
+            <li>صابون مصنوع يدوياً — لا اختبار على الحيوانات</li>
+            <li>أربعة صناديق في السنة</li>
+          </ul>
+        </div>
+        <div class="box-cta">
+          <a href="contact.html?box=flourish" class="btn btn-neon">اشترك الآن</a>
+          <a href="contact.html" class="btn btn-outline-cream">استفسر عن السعر</a>
+        </div>
+      </div>
+      <div class="box-visual-dark bvd--r" role="img" aria-label="صندوق فلاريش">
+        <div class="box-visual-dark__emoji" aria-hidden="true">🌿</div>
+        <div class="box-visual-dark__bottom">
+          <div class="box-visual-dark__freq">ربع سنوي — ٤ صناديق/السنة</div>
+          <div class="box-visual-dark__name">فلاريش</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COTTAGE -->
+  <div class="box-detail" id="cottage">
+    <div class="box-detail__inner reveal">
+      <div class="box-visual-dark bvd--o" role="img" aria-label="صندوق كوتيج">
+        <div class="box-visual-dark__emoji" aria-hidden="true">🌸</div>
+        <div class="box-visual-dark__bottom">
+          <div class="box-visual-dark__freq">شهري</div>
+          <div class="box-visual-dark__name">كوتيج</div>
+        </div>
+      </div>
+      <div class="box-content">
+        <div class="eyebrow">الصندوق الثالث</div>
+        <h2 class="box-content__name">كوتيج</h2>
+        <p class="box-content__desc">صندوق الكوخ يأتيك شهرياً ليحوّل حديقتك إلى مرج من الزهور البرية الجميلة. مليء بالبذور وبطاقات الحقائق وعلامات البذور والخيوط لتنظيم حديقتك بأناقة.</p>
+        <div class="box-includes-dark">
+          <h4>محتويات الصندوق</h4>
+          <ul>
+            <li>بذور الزهور البرية المتنوعة</li>
+            <li>بطاقات الحقائق والمعلومات</li>
+            <li>علامات البذور والخيوط</li>
+            <li>صندوق شهري منتظم</li>
+          </ul>
+        </div>
+        <div class="box-cta">
+          <a href="contact.html?box=cottage" class="btn btn-gold">اشترك الآن</a>
+          <a href="contact.html" class="btn btn-outline-cream">استفسر عن السعر</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE -->
+  <section class="section" style="background:var(--bg-2);border-top:1px solid var(--border-dim);" aria-labelledby="cmp-h">
+    <div class="section__inner">
+      <div style="margin-bottom:3rem;text-align:center;" class="reveal">
+        <div class="eyebrow">مقارنة</div>
+        <h2 class="section-title" id="cmp-h">قارن بين <em>صناديقنا</em></h2>
+      </div>
+      <div class="reveal" style="overflow-x:auto;">
+        <table class="compare-dark" aria-label="جدول مقارنة الصناديق">
+          <thead>
+            <tr>
+              <th scope="col">الميزة</th>
+              <th scope="col">أودبوكس 🥦</th>
+              <th scope="col">فلاريش 🌿</th>
+              <th scope="col">كوتيج 🌸</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>تكرار الشحن</td><td>أسبوعي</td><td>ربع سنوي</td><td>شهري</td></tr>
+            <tr><td>بذور خضروات</td><td class="check">✓</td><td class="check">✓</td><td class="cross">—</td></tr>
+            <tr><td>بذور زهور</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+            <tr><td>صواني البذور</td><td class="cross">—</td><td class="check">✓</td><td class="cross">—</td></tr>
+            <tr><td>علبة ري</td><td class="cross">—</td><td class="check">✓</td><td class="cross">—</td></tr>
+            <tr><td>صابون طبيعي</td><td class="cross">—</td><td class="check">✓</td><td class="cross">—</td></tr>
+            <tr><td>بطاقات معلومات</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+            <tr><td>مدونة إرشادية</td><td class="check">✓</td><td class="cross">—</td><td class="cross">—</td></tr>
+            <tr><td>مناسب للمبتدئين</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM -->
+  <section class="custom-sec" id="custom" aria-labelledby="cust-h">
+    <div class="custom-sec__inner">
+      <div class="reveal">
+        <div class="eyebrow">للشركات</div>
+        <h2 class="section-title" id="cust-h">صناديق <em>مخصصة</em><br/>للشركات والهدايا</h2>
+        <p class="section-sub" style="margin-top:1rem;">تتوفر صناديق مخصصة للاشتراكات والهدايا المؤسسية. تواصل معنا لترتيب تفاصيل صندوقك المثالي.</p>
+        <ul style="margin-top:2rem;display:flex;flex-direction:column;gap:1rem;">
+          <li style="display:flex;gap:.8rem;align-items:flex-start;">
+            <span style="color:var(--neon);font-size:1.2rem;">🎁</span>
+            <div><strong style="color:var(--cream);display:block;margin-bottom:.2rem;">هدايا مؤسسية</strong><span style="font-size:.88rem;color:var(--text-mid);">تصميم مخصص بشعارك وهويتك.</span></div>
+          </li>
+          <li style="display:flex;gap:.8rem;align-items:flex-start;">
+            <span style="color:var(--neon);font-size:1.2rem;">📦</span>
+            <div><strong style="color:var(--cream);display:block;margin-bottom:.2rem;">كميات مرنة</strong><span style="font-size:.88rem;color:var(--text-mid);">من صندوق واحد حتى آلاف الصناديق.</span></div>
+          </li>
+          <li style="display:flex;gap:.8rem;align-items:flex-start;">
+            <span style="color:var(--neon);font-size:1.2rem;">🌍</span>
+            <div><strong style="color:var(--cream);display:block;margin-bottom:.2rem;">شحن دولي</strong><span style="font-size:.88rem;color:var(--text-mid);">أوروبا · آسيا · نيوزيلندا.</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="custom-form-card reveal">
+        <h3>استفسر عن الطلبات المخصصة</h3>
+        <form class="custom-form" novalidate onsubmit="handleForm(event)">
+          <div class="form-group"><label for="cn">اسمك / اسم الشركة *</label><input type="text" id="cn" required placeholder="شركة الأفق الأخضر"/></div>
+          <div class="form-group"><label for="ce">البريد الإلكتروني *</label><input type="email" id="ce" required placeholder="info@company.com"/></div>
+          <div class="form-group">
+            <label for="cq">الكمية المطلوبة</label>
+            <select id="cq"><option value="">اختر…</option><option>١ – ١٠</option><option>١١ – ٥٠</option><option>٥١ – ٢٠٠</option><option>+٢٠٠</option></select>
+          </div>
+          <div class="form-group"><label for="cm">تفاصيل إضافية</label><textarea id="cm" placeholder="أخبرنا عن متطلباتك…" style="min-height:90px;"></textarea></div>
+          <button type="submit" class="btn btn-neon" id="cust-btn">إرسال الاستفسار</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand"><div class="footer__logo">غاردنز<span>.</span></div><p class="footer__about">نجلب فرحة البستنة لمنازل حول العالم.</p></div>
+      <div class="footer__col"><h5>الصناديق</h5><ul><li><a href="#oddbox">أودبوكس</a></li><li><a href="#flourish">فلاريش</a></li><li><a href="#cottage">كوتيج</a></li></ul></div>
+      <div class="footer__col"><h5>الأنشطة</h5><ul><li><a href="activities.html">حدائق مفتوحة</a></li><li><a href="activities.html">مسابقات تصوير</a></li></ul></div>
+      <div class="footer__col"><h5>الشركة</h5><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><span class="footer__copy">© ٢٠٢٥ غاردنز</span><nav class="footer__social"><a href="#" aria-label="إنستغرام">📷</a><a href="#" aria-label="فيسبوك">👥</a><a href="#" aria-label="تويتر">🐦</a></nav></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>30),{passive:true});
+  function toggleMenu(btn){const m=document.getElementById('mob-nav');btn.setAttribute('aria-expanded',m.classList.toggle('open'));}
+  function closeMobile(){document.getElementById('mob-nav').classList.remove('open');document.querySelector('.nav__burger').setAttribute('aria-expanded','false');}
+  document.addEventListener('click',e=>{const m=document.getElementById('mob-nav'),b=document.querySelector('.nav__burger');if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target))closeMobile();});
+  const io=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
+  function handleForm(e){
+    e.preventDefault();
+    const btn=document.getElementById('cust-btn');
+    if(!document.getElementById('cn').value.trim()||!document.getElementById('ce').value.trim()) return;
+    btn.textContent='⏳'; btn.disabled=true;
+    setTimeout(()=>{
+      e.target.reset(); btn.textContent='إرسال الاستفسار'; btn.disabled=false;
+      const t=document.getElementById('toast');
+      t.textContent='✓ تم الإرسال! سنتواصل معك قريباً.';
+      t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),4000);
+    },1400);
+  }
+  const hash=location.hash;
+  if(hash){const el=document.querySelector(hash);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),400);}
+</script>
+</body>
+</html>

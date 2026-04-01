@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>غاردنز – الأنشطة</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .acts-grid {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1px; background:var(--border-dim);
+      border:1px solid var(--border-dim); border-radius:var(--radius); overflow:hidden;
+    }
+    .act-block {
+      background:var(--bg-card); padding:2.5rem 2rem;
+      display:flex; flex-direction:column; gap:.7rem;
+      transition:background .25s;
+    }
+    .act-block:hover { background:var(--bg-3); }
+    .act-block__icon { font-size:2.2rem; }
+    .act-block__title { font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); }
+    .act-block__desc  { font-size:.85rem; color:var(--text-mid); line-height:1.7; flex:1; }
+    .act-tag {
+      align-self:flex-start; font-size:.62rem; font-weight:700;
+      letter-spacing:.08em; text-transform:uppercase; padding:.25rem .7rem; border-radius:3px;
+    }
+    .tag-free    { background:var(--neon-dim); color:var(--neon); border:1px solid rgba(127,255,107,.2); }
+    .tag-members { background:var(--gold-dim); color:var(--gold); border:1px solid rgba(200,168,75,.2); }
+    .tag-new     { background:rgba(194,106,58,.1); color:var(--rust); border:1px solid rgba(194,106,58,.2); }
+
+    /* Services */
+    .services-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    .svc {
+      background:var(--bg-card); border:1px solid var(--border-dim);
+      border-radius:var(--radius); padding:2rem; display:flex; gap:1.2rem;
+      transition:border-color .25s, transform .35s var(--ease);
+    }
+    .svc:hover { border-color:var(--border); transform:translateY(-3px); }
+    .svc__icon {
+      width:52px; height:52px; border-radius:12px; flex-shrink:0;
+      background:rgba(127,255,107,.07); border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center; font-size:1.5rem;
+    }
+    .svc__title { font-weight:700; color:var(--cream); margin-bottom:.4rem; }
+    .svc__desc  { font-size:.87rem; color:var(--text-mid); line-height:1.7; }
+
+    /* Photo comp */
+    .photo-dark {
+      background:var(--bg-2); border-top:1px solid var(--border-dim);
+      padding:6rem 2rem; text-align:center;
+    }
+    .photo-steps {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1.5rem; max-width:800px; margin:3rem auto;
+    }
+    .photo-step {
+      background:var(--bg-card); border:1px solid var(--border-dim);
+      border-radius:var(--radius); padding:2rem 1.5rem;
+    }
+    .photo-step__n {
+      width:40px; height:40px; border-radius:50%;
+      background:var(--neon-dim); border:1px solid rgba(127,255,107,.3);
+      color:var(--neon); font-weight:700; font-size:1rem;
+      display:flex; align-items:center; justify-content:center; margin:0 auto 1rem;
+    }
+    .photo-step__t { font-weight:700; color:var(--cream); margin-bottom:.4rem; }
+    .photo-step p { font-size:.83rem; color:var(--text-mid); }
+
+    /* Newsletter */
+    .nl-dark {
+      background:var(--bg); border-top:1px solid var(--border-dim);
+      padding:5rem 2rem; text-align:center;
+    }
+    .nl-form { display:flex; gap:.8rem; max-width:460px; margin:2rem auto 0; }
+    .nl-form input {
+      flex:1; padding:.85rem 1.2rem; border-radius:4px;
+      border:1px solid var(--border-dim); background:var(--bg-card);
+      color:var(--cream); font-size:.92rem; outline:none;
+      transition:border-color .25s;
+    }
+    .nl-form input:focus { border-color:var(--neon); box-shadow:0 0 0 3px var(--neon-dim); }
+
+    /* Open gardens */
+    .og-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+    .og-card {
+      background:var(--bg-card); border:1px solid var(--border-dim);
+      border-radius:var(--radius); padding:1.8rem;
+      transition:border-color .25s, transform .35s var(--ease);
+    }
+    .og-card:hover { border-color:var(--border); transform:translateY(-3px); }
+    .og-card__month { font-size:.65rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--neon); margin-bottom:.5rem; }
+    .og-card__title { font-family:var(--font-display); font-size:1.15rem; font-weight:300; color:var(--cream); }
+    .og-card__loc   { font-size:.8rem; color:var(--text-dim); margin-top:.4rem; }
+    .og-card__desc  { font-size:.85rem; color:var(--text-mid); margin-top:.7rem; line-height:1.65; }
+
+    @media(max-width:900px){
+      .acts-grid{grid-template-columns:1fr 1fr;}
+      .services-grid{grid-template-columns:1fr;}
+      .photo-steps{grid-template-columns:1fr;}
+      .og-grid{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:580px){
+      .acts-grid{grid-template-columns:1fr;}
+      .og-grid{grid-template-columns:1fr;}
+      .nl-form{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<nav class="nav" id="navbar" role="navigation" aria-label="التنقل الرئيسي">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">غاردنز<span class="nav__logo-mark">.</span></a>
+    <ul class="nav__links" role="list">
+      <li><a href="index.html">الرئيسية</a></li><li><a href="about.html">من نحن</a></li>
+      <li><a href="boxes.html">الصناديق</a></li><li><a href="activities.html" class="active">الأنشطة</a></li><li><a href="contact.html">تواصل</a></li>
+    </ul>
+    <a href="contact.html" class="nav__cta">ابدأ الآن</a>
+    <button class="nav__burger" aria-label="القائمة" aria-expanded="false" aria-controls="mob-nav" onclick="toggleMenu(this)"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mob-nav" class="nav__mobile">
+  <a href="index.html" onclick="closeMobile()">الرئيسية</a><a href="about.html" onclick="closeMobile()">من نحن</a>
+  <a href="boxes.html" onclick="closeMobile()">الصناديق</a><a href="activities.html" class="active" onclick="closeMobile()">الأنشطة</a><a href="contact.html" onclick="closeMobile()">تواصل</a>
+</div>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="ph-h">
+    <div class="page-hero__bg"></div><div class="page-hero__lines" aria-hidden="true"></div><div class="page-hero__glow" aria-hidden="true"></div>
+    <div class="page-hero__inner">
+      <nav class="breadcrumb"><a href="index.html">الرئيسية</a><span>›</span><span>الأنشطة</span></nav>
+      <div class="page-hero__eyebrow">مجتمعنا</div>
+      <h1 class="page-hero__title" id="ph-h">أكثر من مجرد<br/><em>صناديق</em></h1>
+      <p class="page-hero__sub">عالم كامل من الأنشطة والأدوات يساعدك على النمو والتعلم والتواصل مع مجتمع المزارعين.</p>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="section" style="background:var(--bg);" aria-labelledby="acts-h">
+    <div class="section__inner">
+      <div style="margin-bottom:3rem;" class="reveal">
+        <div class="eyebrow">ماذا نقدم</div>
+        <h2 class="section-title" id="acts-h">أنشطتنا <em>الكاملة</em></h2>
+      </div>
+      <div class="acts-grid reveal">
+        <div class="act-block"><div class="act-block__icon">🏡</div><div class="act-block__title">حدائق مفتوحة</div><div class="act-block__desc">تصفح حدائق مختارة حول العالم وتعرف على تصاميمها ونباتاتها.</div><span class="act-tag tag-free">مجاني</span></div>
+        <div class="act-block"><div class="act-block__icon">📋</div><div class="act-block__title">قائمة التحقق الشهرية</div><div class="act-block__desc">مهام موسمية مخصصة تساعدك على البقاء في المسار الصحيح.</div><span class="act-tag tag-members">للمشتركين</span></div>
+        <div class="act-block"><div class="act-block__icon">🏠</div><div class="act-block__title">نصائح البيوت البلاستيكية</div><div class="act-block__desc">دليل شامل للاستفادة القصوى من البيوت البلاستيكية في كل الفصول.</div><span class="act-tag tag-free">مجاني</span></div>
+        <div class="act-block"><div class="act-block__icon">🛠️</div><div class="act-block__title">نصائح صيانة الحدائق</div><div class="act-block__desc">كيف تحافظ على حديقتك نظيفة وصحية طوال العام.</div><span class="act-tag tag-free">مجاني</span></div>
+        <div class="act-block"><div class="act-block__icon">💼</div><div class="act-block__title">وظائف التخصصات</div><div class="act-block__desc">استكشف المسارات المهنية في علم البستنة والزراعة الحضرية.</div><span class="act-tag tag-free">مجاني</span></div>
+        <div class="act-block"><div class="act-block__icon">📔</div><div class="act-block__title">دفتر النبات</div><div class="act-block__desc">سجّل ملاحظات تقدمك وتابع نمو نباتاتك عبر دفتر رقمي ذكي.</div><span class="act-tag tag-members">للمشتركين</span></div>
+        <div class="act-block"><div class="act-block__icon">📸</div><div class="act-block__title">مسابقات التصوير</div><div class="act-block__desc">شارك صور حديقتك وتنافس على جوائز موسمية قيّمة.</div><span class="act-tag tag-new">جديد 🌟</span></div>
+        <div class="act-block"><div class="act-block__icon">🗳️</div><div class="act-block__title">استطلاعات الرأي الموسمية</div><div class="act-block__desc">شاركنا رأيك في محتوى الصناديق القادمة.</div><span class="act-tag tag-members">للمشتركين</span></div>
+        <div class="act-block"><div class="act-block__icon">💬</div><div class="act-block__title">محادثات استشارية</div><div class="act-block__desc">تحدث مباشرةً مع خبراء البستنة لدينا وتلقَّ نصائح مخصصة.</div><span class="act-tag tag-members">للمشتركين</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" style="background:var(--bg-2);border-top:1px solid var(--border-dim);" aria-labelledby="svc-h">
+    <div class="section__inner">
+      <div style="margin-bottom:3rem;" class="reveal">
+        <div class="eyebrow">خدمات مميزة</div>
+        <h2 class="section-title" id="svc-h">حصرياً <em>للمشتركين</em></h2>
+      </div>
+      <div class="services-grid">
+        <div class="svc reveal"><div class="svc__icon">📔</div><div><div class="svc__title">دفتر النبات وملاحظات التقدم</div><div class="svc__desc">سجّل كل خطوة في رحلتك — متى زرعت، سقيت، وحصدت.</div></div></div>
+        <div class="svc reveal"><div class="svc__icon">📸</div><div><div class="svc__title">مسابقات التصوير الموسمية</div><div class="svc__desc">جوائز قيّمة، تصويت مجتمعي، وذكريات لا تُنسى.</div></div></div>
+        <div class="svc reveal"><div class="svc__icon">🗳️</div><div><div class="svc__title">استطلاعات الرأي</div><div class="svc__desc">مجتمعنا يشكّل مستقبل غاردنز — صوّت على ما تريد.</div></div></div>
+        <div class="svc reveal"><div class="svc__icon">💬</div><div><div class="svc__title">محادثات استشارية مباشرة</div><div class="svc__desc">خبراؤنا أونلاين للإجابة على استفساراتك وتقديم نصائح مخصصة.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN GARDENS -->
+  <section class="section" style="background:var(--bg);" aria-labelledby="og-h">
+    <div class="section__inner">
+      <div style="margin-bottom:3rem;" class="reveal">
+        <div class="eyebrow">فعاليات</div>
+        <h2 class="section-title" id="og-h">الحدائق المفتوحة <em>القادمة</em></h2>
+      </div>
+      <div class="og-grid">
+        <div class="og-card reveal"><div class="og-card__month">يوليو ٢٠٢٥</div><div class="og-card__title">حدائق كيو الملكية</div><div class="og-card__loc">📍 لندن، المملكة المتحدة</div><div class="og-card__desc">جولة في واحدة من أعظم الحدائق النباتية في العالم.</div></div>
+        <div class="og-card reveal"><div class="og-card__month">أغسطس ٢٠٢٥</div><div class="og-card__title">حديقة هاماريكيو</div><div class="og-card__loc">📍 طوكيو، اليابان</div><div class="og-card__desc">فن تنسيق الحدائق الياباني التقليدي مع جلسة إرشادية مباشرة.</div></div>
+        <div class="og-card reveal"><div class="og-card__month">سبتمبر ٢٠٢٥</div><div class="og-card__title">حدائق هاملتون</div><div class="og-card__loc">📍 هاملتون، نيوزيلندا</div><div class="og-card__desc">الحدائق النيوزيلندية الخلابة مع نصائح للزراعة المحلية.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO COMP -->
+  <div class="photo-dark" aria-labelledby="pc-h">
+    <div class="section__inner reveal">
+      <div class="eyebrow" style="justify-content:center;">مسابقة</div>
+      <h2 class="section-title" style="margin:0 auto;" id="pc-h">مسابقة التصوير <em>الموسمية</em></h2>
+      <p style="margin:.9rem auto 0;max-width:500px;color:var(--text-mid);">شارك صورة حديقتك وفز بجوائز رائعة. مفتوحة لجميع المشتركين.</p>
+      <div class="photo-steps">
+        <div class="photo-step"><div class="photo-step__n">١</div><div class="photo-step__t">التقط الصورة</div><p>صوّر أجمل لحظة في حديقتك هذا الموسم</p></div>
+        <div class="photo-step"><div class="photo-step__n">٢</div><div class="photo-step__t">شارك وصوّت</div><p>ارفع صورتك وشجّع المجتمع على التصويت</p></div>
+        <div class="photo-step"><div class="photo-step__n">٣</div><div class="photo-step__t">اربح جوائز</div><p>الفائزون يحصلون على صناديق مجانية ومفاجآت</p></div>
+      </div>
+      <a href="contact.html" class="btn btn-neon">سجّل للمشاركة</a>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="nl-dark" aria-labelledby="nl-h">
+    <div class="section__inner reveal">
+      <div class="eyebrow" style="justify-content:center;">النشرة البريدية</div>
+      <h2 class="section-title" id="nl-h">ابقَ على اطلاع بكل <em>جديد</em></h2>
+      <p style="margin:.8rem auto 0;max-width:460px;color:var(--text-mid);">نصائح البستنة، أخبار الأنشطة، والعروض الحصرية — كل ذلك في بريدك.</p>
+      <form class="nl-form" novalidate onsubmit="handleNL(event)">
+        <input type="email" placeholder="بريدك الإلكتروني…" required aria-label="البريد الإلكتروني"/>
+        <button type="submit" class="btn btn-neon" id="nl-btn">اشترك</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand"><div class="footer__logo">غاردنز<span>.</span></div><p class="footer__about">نجلب فرحة البستنة لمنازل حول العالم.</p></div>
+      <div class="footer__col"><h5>الصناديق</h5><ul><li><a href="boxes.html#oddbox">أودبوكس</a></li><li><a href="boxes.html#flourish">فلاريش</a></li><li><a href="boxes.html#cottage">كوتيج</a></li></ul></div>
+      <div class="footer__col"><h5>الأنشطة</h5><ul><li><a href="#">حدائق مفتوحة</a></li><li><a href="#">مسابقات تصوير</a></li><li><a href="#">استشارات</a></li></ul></div>
+      <div class="footer__col"><h5>الشركة</h5><ul><li><a href="about.html">من نحن</a></li><li><a href="contact.html">اتصل بنا</a></li></ul></div>
+    </div>
+    <div class="footer__bottom"><span class="footer__copy">© ٢٠٢٥ غاردنز</span><nav class="footer__social"><a href="#" aria-label="إنستغرام">📷</a><a href="#" aria-label="فيسبوك">👥</a><a href="#" aria-label="تويتر">🐦</a></nav></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',scrollY>30),{passive:true});
+  function toggleMenu(btn){const m=document.getElementById('mob-nav');btn.setAttribute('aria-expanded',m.classList.toggle('open'));}
+  function closeMobile(){document.getElementById('mob-nav').classList.remove('open');document.querySelector('.nav__burger').setAttribute('aria-expanded','false');}
+  document.addEventListener('click',e=>{const m=document.getElementById('mob-nav'),b=document.querySelector('.nav__burger');if(m.classList.contains('open')&&!m.contains(e.target)&&!b.contains(e.target))closeMobile();});
+  const io=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*70);io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
+  function handleNL(e){
+    e.preventDefault(); const inp=e.target.querySelector('input');
+    if(!inp.value.trim()) return;
+    const btn=document.getElementById('nl-btn');
+    btn.textContent='⏳'; btn.disabled=true;
+    setTimeout(()=>{
+      e.target.reset(); btn.textContent='اشترك'; btn.disabled=false;
+      const t=document.getElementById('toast');
+      t.textContent='✓ تم الاشتراك! ستصلك نشرتنا قريباً.';
+      t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),4000);
+    },1200);
+  }
+</script>
+</body>
+</html>
